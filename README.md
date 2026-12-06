@@ -14,6 +14,8 @@
 | **Area covered** | 100 km² around downtown Las Vegas, NV, USA |
 | **Course** | AE 4904 – Introduction to AI & ML, December 2026 |
 | **Full write-up** | [`PROJECT_REPORT.md`](PROJECT_REPORT.md) · PDF: [`reports/AE4904_progress.pdf`](reports/AE4904_progress.pdf) |
+| **Dataset datasheet** | [`docs/DATASET.md`](docs/DATASET.md): full description of the data, sources, processing, columns and limitations |
+| **Literature review** | [`docs/LITERATURE_REVIEW.md`](docs/LITERATURE_REVIEW.md): related work and how this project fits in |
 
 ![Pipeline](report_figures/01_pipeline.png)
 
@@ -60,6 +62,8 @@
 ---
 
 ## 2. The dataset, in detail
+
+> The complete datasheet, covering motivation, collection, preprocessing, file formats, intended uses and limitations, is in **[`docs/DATASET.md`](docs/DATASET.md)**. Related work is in **[`docs/LITERATURE_REVIEW.md`](docs/LITERATURE_REVIEW.md)**.
 
 ### 2.1 Where the data comes from
 
@@ -272,6 +276,8 @@ All three models share the same **ResNet-18 backbone, pretrained on ImageNet**. 
 ├── PROJECT_SUMMARY.md        ← short dataset summary
 ├── CLAUDE.md                 ← project notes (also read by Claude Code)
 ├── requirements.txt          ← Python packages
+├── docs/DATASET.md           ← datasheet: everything about the dataset
+├── docs/LITERATURE_REVIEW.md ← literature review with 36 references
 ├── docs/DATA_GENERATION.md   ← how the dataset was generated (detailed commands)
 ├── reports/                  ← progress report PDF
 ├── report_figures/           ← figures used in the report
