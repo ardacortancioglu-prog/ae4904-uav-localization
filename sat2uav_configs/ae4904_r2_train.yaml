@@ -1,0 +1,72 @@
+# AE 4904 - sat2uav generation config for the MAIN dataset (train / val / test)
+#
+# Same keys as sat2uav's configs/default_generation.yaml, but the ranges are
+# narrowed so a small CNN can actually learn the task in a 4-week course:
+#   - daytime, RGB only, one resolution
+#   - near-nadir camera (pitch -90..-85 deg), so UAV position ~= image centre
+#   - one altitude band (400-800 m AGL), moderate speed (TB2-like cruise)
+#   - mild atmosphere / sensor effects, no lens defects
+#
+# Train/val/test are made from ONE generation run and split BY VIDEO later
+# (scripts/02_build_dataset.py), never by frame.
+
+num_videos: 4000               # 10 km map: ~2800 train / 600 val / 600 test flights after the split
+duration_sec: 10.0
+fps: 3                         # render only what we keep: 3 fps x 10 s = 30 frames
+keyframe_interval: 1           # every rendered frame is a keyframe PNG (same 30 images as 30 fps / every 10th, ~6x faster)
+keyframe_format: png
+render_engine: gpu_opengl_raymarch
+seed: 42
+
+flight:
+  max_start_offset_km: null
+  yaw_deg_range: [0.0, 360.0]
+  use_aviation_distributions: false   # sample uniformly inside the ranges below
+  speed_mps_range: [25.0, 45.0]       # 90-160 km/h
+  altitude_agl_m_range: [400.0, 800.0]
+  boundary_margin_m: 120.0
+
+camera:
+  equal_resolution_distribution: true
+  resolutions:
+    - [640, 360]
+  fov_deg_range: [45.0, 60.0]
+  pitch_deg_range: [-90.0, -85.0]
+  spectral_modes:
+    - rgb
+  lens_distortion:
+    enabled: false
+    k1_range: [-0.22, 0.12]
+    k2_range: [-0.05, 0.05]
+    p1_range: [-0.01, 0.01]
+    p2_range: [-0.01, 0.01]
+
+lighting:
+  sun_azimuth_deg_range: [0.0, 360.0]
+  sun_elevation_deg_range: [35.0, 70.0]
+  night_probability: 0.0
+  shadow_strength_range: [0.25, 0.50]
+  color_temp_k_range: [5000.0, 6500.0]
+  wb_tint_range: [-0.02, 0.02]
+
+atmosphere:
+  haze_enabled: true
+  use_mathematical_visibility_model: true
+  visibility_km_range: [20.0, 40.0]
+  sun_glare_enabled: false
+  glare_intensity_range: [0.15, 0.30]
+  specular_glint_range: [0.10, 0.30]
+
+sensor_and_artifacts:
+  motion_blur_enabled: true
+  shutter_sec_range: [0.002, 0.006]
+  rolling_shutter_strength_range: [0.0, 0.20]
+  auto_exposure_enabled: true
+  ae_target_luma_range: [0.44, 0.58]
+  ae_lag_alpha_range: [0.10, 0.35]
+  dr_clip_strength_range: [0.0, 0.10]
+  sensor_noise_enabled: true
+  iso_noise_range: [0.005, 0.015]
+  thermal_fpn_range: [0.008, 0.035]
+  lens_crack_probability: 0.0
+  watermark_droplet_probability: 0.0

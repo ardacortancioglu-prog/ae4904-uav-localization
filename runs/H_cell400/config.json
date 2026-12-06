@@ -1,0 +1,17 @@
+{
+  "model": "H",
+  "epochs": 15,
+  "frame_step": 3,
+  "batch": 64,
+  "lr_backbone": 0.0001,
+  "lr_head": 0.001,
+  "weight_decay": 0.0001,
+  "min_train_images": 50,
+  "patience": 4,
+  "workers": 8,
+  "freeze_backbone": false,
+  "no_north_up": false,
+  "max_batches": null,
+  "data": "data/dataset_cell400",
+  "name": "H_cell400"
+}

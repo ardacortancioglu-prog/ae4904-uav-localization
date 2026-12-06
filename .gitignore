@@ -1,0 +1,24 @@
+# --- data: far too big for GitHub (dataset ~8 GB, raw renders ~50 GB) -> shared via a Drive link
+data/
+*.tif
+
+# --- model weights (~45 MB each) -> attached to a GitHub Release instead
+*.pt
+*.pth
+
+# --- large per-image prediction files (regenerate with 05_train.py)
+runs/**/predictions_*.csv
+runs/**/predictions.csv
+
+# --- logs and local notes
+*.log
+*.err
+full_done.txt
+TASK_*.md
+
+# --- Python / editors
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.venv/

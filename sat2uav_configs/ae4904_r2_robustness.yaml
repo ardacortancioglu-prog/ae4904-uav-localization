@@ -1,0 +1,70 @@
+# AE 4904 - sat2uav generation config for the ROBUSTNESS test set
+#
+# Same map (same R2 scene), but wider "diverse flight and imaging conditions"
+# than the training data. Never used for training - only for the evaluation
+# part of the brief ("performance across diverse flight and imaging conditions").
+#   - altitude 300-1200 m (outside the 400-800 m training band on both sides)
+#   - more oblique camera (down to -70 deg), wider FoV range
+#   - low sun / heavier haze / more blur and noise / some lens defects
+# Still RGB + daytime, so the comparison stays fair.
+
+num_videos: 400                # 10% of the main set
+duration_sec: 10.0
+fps: 3                         # 30 frames per video, all saved as keyframes (see train config)
+keyframe_interval: 1
+keyframe_format: png
+render_engine: gpu_opengl_raymarch
+seed: 777
+
+flight:
+  max_start_offset_km: null
+  yaw_deg_range: [0.0, 360.0]
+  use_aviation_distributions: false
+  speed_mps_range: [25.0, 70.0]
+  altitude_agl_m_range: [300.0, 1200.0]
+  boundary_margin_m: 120.0
+
+camera:
+  equal_resolution_distribution: true
+  resolutions:
+    - [640, 360]
+  fov_deg_range: [35.0, 70.0]
+  pitch_deg_range: [-90.0, -70.0]
+  spectral_modes:
+    - rgb
+  lens_distortion:
+    enabled: true
+    k1_range: [-0.22, 0.12]
+    k2_range: [-0.05, 0.05]
+    p1_range: [-0.01, 0.01]
+    p2_range: [-0.01, 0.01]
+
+lighting:
+  sun_azimuth_deg_range: [0.0, 360.0]
+  sun_elevation_deg_range: [10.0, 78.0]
+  night_probability: 0.0
+  shadow_strength_range: [0.25, 0.70]
+  color_temp_k_range: [3600.0, 8200.0]
+  wb_tint_range: [-0.07, 0.07]
+
+atmosphere:
+  haze_enabled: true
+  use_mathematical_visibility_model: true
+  visibility_km_range: [5.0, 40.0]
+  sun_glare_enabled: true
+  glare_intensity_range: [0.15, 0.70]
+  specular_glint_range: [0.10, 0.50]
+
+sensor_and_artifacts:
+  motion_blur_enabled: true
+  shutter_sec_range: [0.002, 0.018]
+  rolling_shutter_strength_range: [0.0, 0.60]
+  auto_exposure_enabled: true
+  ae_target_luma_range: [0.44, 0.58]
+  ae_lag_alpha_range: [0.10, 0.35]
+  dr_clip_strength_range: [0.0, 0.30]
+  sensor_noise_enabled: true
+  iso_noise_range: [0.005, 0.040]
+  thermal_fpn_range: [0.008, 0.035]
+  lens_crack_probability: 0.10
+  watermark_droplet_probability: 0.10

@@ -1,0 +1,14 @@
+# Training, evaluation and report (Python 3.10+)
+torch>=2.1          # install the CUDA build from https://pytorch.org for GPU training
+torchvision>=0.16
+numpy
+pandas
+pillow
+matplotlib
+opencv-python       # SIFT baseline (06_feature_baseline.py)
+pyyaml
+
+# Only needed to build/regenerate the dataset (01-04 scripts)
+rasterio
+pyproj
+# sat2uav itself: see docs/DATA_GENERATION.md
